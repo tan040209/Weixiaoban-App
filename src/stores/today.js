@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { listMeals } from '../services/meals.js'
 import { listEmotions } from '../services/emotions.js'
 import { useUserStore } from './user.js'
+import { computeStreak } from '../utils/streak.js'
 
 export const useTodayStore = defineStore('today', () => {
   const recentMeals = ref([])
@@ -17,9 +18,11 @@ export const useTodayStore = defineStore('today', () => {
     ])
     recentMeals.value = meals.slice(0, 5)
     recentEmotions.value = emos.slice(0, 5)
-    // 注：computeStreak 在 Task 25 才创建，Task 18 本步暂不接入 streak：
-    // 去掉了 import { computeStreak } from '../utils/streak.js'
-    // 与 user.setStreak(computeStreak(allDates, new Date())) 两行，待 Task 25 Step 5 加回。
+    const allDates = [
+      ...meals.map((m) => m.startedAt),
+      ...emos.map((e) => e.recordedAt)
+    ]
+    user.setStreak(computeStreak(allDates, new Date()))
   }
 
   return { recentMeals, recentEmotions, advice, refresh }
