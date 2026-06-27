@@ -1,0 +1,5 @@
+﻿# Brainstorm visual companion artifacts
+.superpowers/
+# Local skill dependencies
+.agents/
+skills-lock.json
