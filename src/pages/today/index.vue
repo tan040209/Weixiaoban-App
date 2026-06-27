@@ -25,7 +25,9 @@ onShow(async () => {
   await today.refresh()
 })
 
-function goRate(m) { uni.navigateTo({ url: '/pages/meal/rate?mealId=' + m._id }) }
+function goRate(m) {
+  uni.navigateTo({ url: '/pages/meal/rate?mealId=' + m._id + '&prediction=' + (m.predictedFullHours || '') })
+}
 </script>
 <style scoped>
 .page { padding-bottom: 40rpx; }
