@@ -155,10 +155,12 @@ describe('exercises service CRUD', () => {
     expect(rec).toBeNull()
   })
 
-  it('totalMinutes 求和', () => {
+  it('totalMinutes 求和', async () => {
+    const { totalMinutes } = await import('../../src/services/exercises.js')
     expect(totalMinutes([{ durationMinutes: 15 }, { durationMinutes: 5 }])).toBe(20)
   })
-  it('recommendByTime 场景映射', () => {
+  it('recommendByTime 场景映射', async () => {
+    const { recommendByTime } = await import('../../src/services/exercises.js')
     expect(recommendByTime('after-meal')).toBe('walk')
     expect(recommendByTime('stress')).toBe('breath')
     expect(recommendByTime('sedentary')).toBe('stretch')
