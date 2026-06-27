@@ -48,6 +48,19 @@ export async function getExercise(id) {
   }
 }
 
+
+// 多条运动记录时长求和（分钟），供统计/洞察用
+export function totalMinutes(list) {
+  return (list || []).reduce((s, e) => s + (e.durationMinutes || 0), 0)
+}
+
+// 场景化推荐：根据场景返回推荐运动类型（设计§六场景化推荐）
+// after-meal→散步助消化, stress→腹式呼吸缓压力, sedentary→温和拉伸舒缓久坐
+export function recommendByTime(scene) {
+  const map = { 'after-meal': 'walk', 'stress': 'breath', 'sedentary': 'stretch' }
+  return map[scene] || 'walk'
+}
+
 // 按 openid 列出本人运动记录，按 recordedAt 倒序（最新在前）
 export async function listExercises(openid) {
   return listByOpenid('exercises', openid, 'recordedAt', 'desc')

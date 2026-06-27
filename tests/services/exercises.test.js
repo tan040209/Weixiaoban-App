@@ -154,4 +154,14 @@ describe('exercises service CRUD', () => {
     const rec = await getExercise('not_exist_id')
     expect(rec).toBeNull()
   })
+
+  it('totalMinutes 求和', () => {
+    expect(totalMinutes([{ durationMinutes: 15 }, { durationMinutes: 5 }])).toBe(20)
+  })
+  it('recommendByTime 场景映射', () => {
+    expect(recommendByTime('after-meal')).toBe('walk')
+    expect(recommendByTime('stress')).toBe('breath')
+    expect(recommendByTime('sedentary')).toBe('stretch')
+    expect(recommendByTime('unknown')).toBe('walk')
+  })
 })
