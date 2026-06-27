@@ -1,4 +1,14 @@
-﻿# Brainstorm visual companion artifacts
+node_modules/
+dist/
+unpackage/
+.env
+.env.local
+cloudfunctions/*/node_modules/
+cloudfunctions/*/.env
+.DS_Store
+*.log
+
+# Brainstorm visual companion artifacts
 .superpowers/
 # Local skill dependencies
 .agents/

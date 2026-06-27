@@ -1,0 +1,28 @@
+{
+  "pages": [
+    { "path": "pages/today/index", "style": { "navigationBarTitleText": "今天" } },
+    { "path": "pages/insights/index", "style": { "navigationBarTitleText": "洞察" } },
+    { "path": "pages/exercise/index", "style": { "navigationBarTitleText": "动一动" } },
+    { "path": "pages/mine/index", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/meal/capture", "style": { "navigationBarTitleText": "记一餐" } },
+    { "path": "pages/meal/rate", "style": { "navigationBarTitleText": "饭后感受" } },
+    { "path": "pages/emotion/check", "style": { "navigationBarTitleText": "记心情" } },
+    { "path": "pages/emotion/note", "style": { "navigationBarTitleText": "随心记" } }
+  ],
+  "tabBar": {
+    "color": "#9ca3af",
+    "selectedColor": "#16a34a",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/today/index", "text": "今天" },
+      { "pagePath": "pages/insights/index", "text": "洞察" },
+      { "pagePath": "pages/exercise/index", "text": "动一动" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8fafc"
+  }
+}
